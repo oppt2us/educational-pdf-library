@@ -1,19 +1,28 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#172033;background:#e9edf1}
-body{display:flex;flex-direction:column;overflow:hidden}
+body{display:block;overflow:hidden}
 button,select,input{font:inherit}
 button{border:1px solid #cbd5e1;background:#fff;color:#172033;border-radius:9px;padding:8px 11px;cursor:pointer}
 button:hover{background:#edf5f1}
-.toolbar{flex:none;min-height:58px;background:#102b23;color:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;flex-wrap:wrap;box-shadow:0 3px 14px #0002;z-index:5}
+.toolbar{position:fixed;top:10px;left:10px;right:10px;min-height:58px;background:linear-gradient(115deg,rgba(12,39,31,.97),rgba(25,74,57,.96));color:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;flex-wrap:wrap;box-shadow:0 10px 30px #071b1480;border:1px solid #ffffff20;border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:20;transition:transform .32s ease,opacity .32s ease}
 .toolbar button,.toolbar select{font-size:13px}
 .toolbar .home{color:#fff;text-decoration:none;font-weight:750;padding:7px 9px;border-radius:8px;background:#ffffff14}
 .doc-title{font-weight:700;flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toolbar select{border:1px solid #ffffff45;background:#fff;color:#172033;border-radius:8px;padding:8px}
-.subbar,.searchbar{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px;background:#fff;border-bottom:1px solid #d5dde5;flex-wrap:wrap}
+.subbar{position:fixed;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;background:rgba(255,255,255,.94);border:1px solid #dbe4df;border-radius:14px;box-shadow:0 8px 24px #102b2320;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);flex-wrap:wrap;z-index:19;transition:transform .32s ease,opacity .32s ease}
+.searchbar{position:fixed;top:132px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.97);border:1px solid #d5dde5;border-radius:12px;box-shadow:0 8px 24px #102b2320;flex-wrap:wrap;z-index:21}
 #pageNumber{width:62px;padding:6px;border:1px solid #cbd5e1;border-radius:6px}
 .searchbar input{min-width:180px;padding:8px;border:1px solid #cbd5e1;border-radius:7px}
 #status{color:#64748b;font-size:12px}
-.layout{flex:1;min-height:0;display:flex}
+.layout{position:absolute;inset:0;min-height:0;display:flex}
+.viewer{padding-top:145px;transition:padding-top .32s ease}
+body.controls-hidden .toolbar{transform:translateY(calc(-100% - 18px));opacity:0;pointer-events:none}
+body.controls-hidden .subbar{transform:translate(-50%,calc(-100% - 18px));opacity:0;pointer-events:none}
+body.controls-hidden .searchbar{transform:translate(-50%,calc(-100% - 18px));opacity:0;pointer-events:none}
+body.controls-hidden .viewer{padding-top:14px}
+body.controls-hidden .sidebar{padding-top:8px}
+#controlsReveal{position:fixed;top:0;left:0;right:0;height:12px;z-index:18;display:none}
+body.controls-hidden #controlsReveal{display:block}
 .sidebar{width:190px;flex:none;background:#f8fafc;border-right:1px solid #cbd5e1;overflow:auto}
 .side-tabs{display:flex;position:sticky;top:0;background:#f8fafc;padding:7px;z-index:2}
 .side-tabs button{flex:1;padding:7px 4px}
@@ -33,7 +42,11 @@ button:hover{background:#edf5f1}
 .message{max-width:680px;margin:35px auto;padding:18px;background:#fff;border:1px solid #dbe2e8;border-radius:12px;color:#475569;text-align:center}
 .hidden{display:none!important}
 @media(max-width:650px){
- .toolbar{gap:5px;padding:7px}
+ .toolbar{top:6px;left:6px;right:6px;gap:5px;padding:7px;border-radius:13px}
+ .subbar{top:68px;gap:6px;padding:7px 8px;border-radius:12px}
+ .searchbar{top:116px;max-width:calc(100% - 14px)}
+ .viewer{padding-top:126px}
+ body.controls-hidden .viewer{padding-top:10px}
  .toolbar button,.toolbar select{padding:7px 8px;font-size:12px}
  .doc-title{order:10;flex-basis:100%;text-align:center}
  .sidebar{width:112px}
