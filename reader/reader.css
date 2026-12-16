@@ -9,17 +9,17 @@ button:hover{background:#edf5f1}
 .toolbar .home{color:#fff;text-decoration:none;font-weight:750;padding:7px 9px;border-radius:8px;background:#ffffff14}
 .doc-title{font-weight:700;flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toolbar select{border:1px solid #ffffff45;background:#fff;color:#172033;border-radius:8px;padding:8px}
-.subbar{position:fixed;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;background:rgba(255,255,255,.94);border:1px solid #dbe4df;border-radius:14px;box-shadow:0 8px 24px #102b2320;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);flex-wrap:wrap;z-index:19;transition:transform .32s ease,opacity .32s ease}
-.searchbar{position:fixed;top:132px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.97);border:1px solid #d5dde5;border-radius:12px;box-shadow:0 8px 24px #102b2320;flex-wrap:wrap;z-index:21}
+.reader-footer{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;max-width:calc(100% - 24px);z-index:22;transition:transform .32s ease,opacity .32s ease}
+.subbar,.searchbar{position:static;transform:none;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;background:rgba(255,255,255,.96);border:1px solid #dbe4df;border-radius:14px;box-shadow:0 8px 24px #102b2320;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);flex-wrap:wrap;max-width:100%}
+.searchbar[hidden]{display:none}
 #pageNumber{width:62px;padding:6px;border:1px solid #cbd5e1;border-radius:6px}
 .searchbar input{min-width:180px;padding:8px;border:1px solid #cbd5e1;border-radius:7px}
 #status{color:#64748b;font-size:12px}
 .layout{position:absolute;inset:0;min-height:0;display:flex}
-.viewer{padding-top:145px;transition:padding-top .32s ease}
+.viewer{padding-top:100px;padding-bottom:160px;transition:padding-top .32s ease,padding-bottom .32s ease}
 body.controls-hidden .toolbar{transform:translateY(calc(-100% - 18px));opacity:0;pointer-events:none}
-body.controls-hidden .subbar{transform:translate(-50%,calc(-100% - 18px));opacity:0;pointer-events:none}
-body.controls-hidden .searchbar{transform:translate(-50%,calc(-100% - 18px));opacity:0;pointer-events:none}
-body.controls-hidden .viewer{padding-top:14px}
+body.controls-hidden .reader-footer{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
+body.controls-hidden .viewer{padding-top:14px;padding-bottom:35px}
 body.controls-hidden .sidebar{padding-top:8px}
 #controlsReveal{position:fixed;top:0;left:0;right:0;height:12px;z-index:18;display:none}
 body.controls-hidden #controlsReveal{display:block}
@@ -43,24 +43,24 @@ body.controls-hidden #controlsReveal{display:block}
 .hidden{display:none!important}
 @media(max-width:650px){
  .toolbar{top:6px;left:6px;right:6px;gap:5px;padding:7px;border-radius:13px}
- .subbar{top:68px;gap:6px;padding:7px 8px;border-radius:12px}
- .searchbar{top:116px;max-width:calc(100% - 14px)}
- .viewer{padding-top:126px}
- body.controls-hidden .viewer{padding-top:10px}
+ .reader-footer{bottom:7px;max-width:calc(100% - 12px);gap:5px}\n .subbar,.searchbar{gap:5px;padding:7px 8px;border-radius:12px;font-size:12px}
+ .searchbar{max-width:100%}
+ .viewer{padding-top:95px;padding-bottom:170px}
+ body.controls-hidden .viewer{padding-top:10px;padding-bottom:35px}
  .toolbar button,.toolbar select{padding:7px 8px;font-size:12px}
  .doc-title{order:10;flex-basis:100%;text-align:center}
  .sidebar{width:112px}
  .viewer{padding:10px 4px 35px}
- .subbar{gap:6px;font-size:12px}
+
  .side-tabs{padding:3px}
  .side-tabs button{padding:6px 2px;font-size:11px}
  .pages{gap:12px}
 }
 
 /* In fullscreen, keep room for the floating header and page navigation. */
-html:fullscreen .viewer{padding:145px 14px 50px!important}
-html:fullscreen body.controls-hidden .viewer{padding-top:14px!important}
+html:fullscreen .viewer{padding:100px 14px 160px!important}
+html:fullscreen body.controls-hidden .viewer{padding:14px 14px 35px!important}
 @media(max-width:650px){
-  html:fullscreen .viewer{padding:126px 4px 35px!important}
-  html:fullscreen body.controls-hidden .viewer{padding-top:10px!important}
+  html:fullscreen .viewer{padding:95px 4px 170px!important}
+  html:fullscreen body.controls-hidden .viewer{padding:10px 4px 35px!important}
 }
