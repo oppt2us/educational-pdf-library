@@ -1,8 +1,49 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c30"><title>Educational PDF Library</title><style>
-:root{--g:#123c30;--bg:#f3f6f4;--line:#dce5df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17231e;font:15px/1.5 system-ui,Arial}header{background:linear-gradient(120deg,#0b251d,#1b654a);color:white;padding:28px 18px}.wrap,main{max-width:900px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:6px 0 0;color:#d9eee3}main{padding:22px 14px}.tools{margin-bottom:14px}input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font:inherit}.count,.meta,footer{color:#65736c;font-size:12px}.book{display:flex;align-items:center;gap:13px;padding:15px;margin-bottom:10px;background:white;border:1px solid var(--line);border-radius:13px}.icon{width:44px;height:52px;display:grid;place-items:center;background:#e8f2ec;color:#176345;border-radius:8px;font-weight:800;flex-shrink:0}.info{min-width:0;flex:1}.info h2{font-size:16px;margin:0 0 4px}.actions{display:flex;gap:7px}.actions a{text-decoration:none;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:650;white-space:nowrap}.read{background:var(--g);color:white}.open{background:#edf3ef;color:var(--g)}.empty{padding:25px;text-align:center;color:#65736c;background:white;border-radius:12px}footer{text-align:center;padding:25px}@media(max-width:560px){.book{flex-wrap:wrap}.info{flex:1}.actions{padding-left:57px;width:100%}.actions a{flex:1;text-align:center}}
-</style></head><body><header><div class="wrap"><h1>Educational PDF Library</h1><p>Browse, search and read study materials online.</p></div></header><main><div class="tools"><input id="search" type="search" placeholder="Search books, subjects or courses…"></div><p class="count" id="count">Loading library…</p><section id="books"></section></main><footer>Educational PDF Library</footer><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c30">
+<title>Educational PDF Library</title>
+<style>
+:root{--g:#123c30;--bg:#f3f6f4;--line:#dce5df}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17231e;font:15px/1.5 system-ui,Arial}header{background:linear-gradient(120deg,#0b251d,#1b654a);color:white;padding:28px 18px}
+  .wrap,main{max-width:900px;margin:auto}
+  h1{margin:0;font-size:clamp(24px,5vw,34px)}
+  header p{margin:6px 0 0;color:#d9eee3}
+  main{padding:22px 14px}
+  .tools{margin-bottom:14px}
+  input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font:inherit}
+  .count,.meta,footer{color:#65736c;font-size:12px}
+  .book{display:flex;align-items:center;gap:13px;padding:15px;margin-bottom:10px;background:white;border:1px solid var(--line);border-radius:13px}
+  .icon{width:44px;height:52px;display:grid;place-items:center;background:#e8f2ec;color:#176345;border-radius:8px;font-weight:800;flex-shrink:0}
+  .info{min-width:0;flex:1}
+  .info h2{font-size:16px;margin:0 0 4px}
+  .actions{display:flex;gap:7px}
+  .actions a{text-decoration:none;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:650;white-space:nowrap}
+  .read{background:var(--g);color:white}
+  .open{background:#edf3ef;color:var(--g)}
+  .empty{padding:25px;text-align:center;color:#65736c;background:white;border-radius:12px}
+  footer{text-align:center;padding:25px}
+  @media(max-width:560px){.book{flex-wrap:wrap}
+                           .info{flex:1}
+                           .actions{padding-left:57px;width:100%}
+                          .actions a{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+          <h1>Educational PDF Library</h1>
+          <p>Browse, search and read study materials online.</p>
+        </div></header>
+  <main><div class="tools">
+            <input id="search" type="search" placeholder="Search books, subjects or courses…"></div>
+        <p class="count" id="count">Loading library…</p>
+    <section id="books"></section></main>
+        <footer>Educational PDF Library</footer>
+  <script>
 const CATALOG='../catalog/books.json',READER='../reader/';let books=[];const root=document.getElementById('books'),search=document.getElementById('search'),count=document.getElementById('count');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){let q=search.value.trim().toLowerCase(),items=books.filter(b=>[b.title,b.subject,b.level,b.description,b.id].join(' ').toLowerCase().includes(q));count.textContent=items.length+' '+(items.length===1?'book':'books')+' available';root.innerHTML='';if(!items.length){root.innerHTML='<div class="empty">No matching books found.</div>';return}items.forEach(b=>{let u=b.pdfUrl||b.url||'',r=READER+'?file='+encodeURIComponent(new URL(u,location.href).href)+'&title='+encodeURIComponent(b.title||'PDF Reader'),card=document.createElement('article');card.className='book';card.innerHTML='<div class="icon">PDF</div><div class="info"><h2>'+esc(b.title||'Untitled PDF')+'</h2><div class="meta">'+esc([b.subject,b.level,b.language].filter(Boolean).join(' · '))+'</div><div class="meta">'+esc(b.description||'')+'</div></div><div class="actions"><a class="read" href="'+r+'">Read online</a><a class="open" href="'+esc(u)+'" target="_blank" rel="noopener">Open PDF</a></div>';root.append(card)})}
+function render(){let q=search.value.trim().toLowerCase(),items=books.filter(b=>[b.title,b.subject,b.level,b.description,b.id].join(' ').toLowerCase().includes(q));count.textContent=items.length+' '+(items.length===1?'book':'books')+' available';root.innerHTML='';if(!items.length){root.innerHTML='<div class="empty">No matching books found.</div>';return}items.forEach(b=>{let u=b.pdfUrl||b.url||'',r=READER+'?file='+encodeURIComponent(new URL(u,location.href).href)+'&title='+encodeURIComponent(b.title||'PDF Reader'),card=document.createElement('article');card.className='book';card.innerHTML='<div class="icon">PDF</div><div class="info"><h2>'+esc(b.title||'Untitled PDF')+'</h2><div class="meta">'+esc([b.subject,b.level,b.language].filter(Boolean).join(' · '))+'</div><div class="meta">'+esc(b.description||'')+'</div></div><div class="actions"><a class="read" href="'+r+'">Read online</a>
+
+</div>';root.append(card)})}
 fetch(CATALOG).then(r=>{if(!r.ok)throw Error('catalog not found');return r.json()}).then(d=>{books=Array.isArray(d)?d:(d.books||[]);render()}).catch(e=>{count.textContent='Could not load book catalogue';root.innerHTML='<div class="empty">Check catalog/books.json and its JSON format.</div>';console.error(e)});search.addEventListener('input',render);
 </script></body></html>
