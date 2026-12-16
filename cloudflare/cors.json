@@ -1,0 +1,23 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://YOUR-USERNAME.github.io",
+      "https://YOUR-BLOG.blogspot.com"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD"
+    ],
+    "AllowedHeaders": [
+      "Range"
+    ],
+    "ExposeHeaders": [
+      "Accept-Ranges",
+      "Content-Length",
+      "Content-Range",
+      "Content-Type",
+      "ETag"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free educational books and study materials.">
+  <title>Educational Digital Library</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--brand:#155e45;--paper:#f7faf8}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:#123d31;color:#fff;padding:28px 18px}header .wrap,main{max-width:1100px;margin:auto}
+    h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.3rem)}header p{margin:0;color:#d7e8df}
+    main{padding:24px 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    input,select{padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+    input{flex:1;min-width:210px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .book{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:210px}
+    .book .tag{font-size:.78rem;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .book h2{font-size:1.12rem;margin:8px 0}.book p{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+    .meta{font-size:.82rem;color:var(--muted);margin-top:auto;padding-bottom:12px}
+    a.button{display:inline-block;text-align:center;background:var(--brand);color:white;text-decoration:none;padding:10px 14px;border-radius:9px;font-weight:650}
+    #status{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:30px 16px;font-size:.85rem}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Educational Digital Library</h1>
+  <p>Free online study materials · Read on mobile, tablet or computer</p>
+</div></header>
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search books, subjects or topics…" aria-label="Search books">
+    <select id="subject" aria-label="Filter by subject"><option value="">All subjects</option></select>
+  </div>
+  <p id="status" role="status">Loading library…</p>
+  <section id="books" class="grid" aria-live="polite"></section>
+</main>
+<footer>Share educational resources responsibly. Respect copyright and author permissions.</footer>
+<script>
+(async function(){
+  const booksEl=document.getElementById('books'), statusEl=document.getElementById('status');
+  const searchEl=document.getElementById('search'), subjectEl=document.getElementById('subject');
+  let books=[];
+  try{
+    const res=await fetch('./catalog/books.json');
+    if(!res.ok) throw new Error('Could not load catalogue ('+res.status+')');
+    books=await res.json();
+    const subjects=[...new Set(books.map(b=>b.subject).filter(Boolean))].sort();
+    subjects.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;subjectEl.appendChild(o)});
+    render();
+  }catch(e){statusEl.textContent=e.message+' — check catalog/books.json.'}
+  function render(){
+    const q=searchEl.value.trim().toLowerCase(), sub=subjectEl.value;
+    const filtered=books.filter(b=>(!sub||b.subject===sub)&&[b.title,b.subject,b.level,b.language,b.description].join(' ').toLowerCase().includes(q));
+    booksEl.replaceChildren();
+    statusEl.textContent=filtered.length+' book(s) found';
+    filtered.forEach(b=>{
+      const card=document.createElement('article');card.className='book';
+      const tag=document.createElement('div');tag.className='tag';tag.textContent=b.subject||'General';
+      const title=document.createElement('h2');title.textContent=b.title||'Untitled';
+      const desc=document.createElement('p');desc.textContent=b.description||'Open this document in the online reader.';
+      const meta=document.createElement('div');meta.className='meta';meta.textContent=[b.level,b.language].filter(Boolean).join(' · ');
+      const link=document.createElement('a');link.className='button';link.textContent='Read online';
+      link.href='./reader/?file='+encodeURIComponent(b.pdfUrl||'')+'&title='+encodeURIComponent(b.title||'PDF');
+      if(!b.pdfUrl){link.removeAttribute('href');link.textContent='PDF URL missing';link.setAttribute('aria-disabled','true')}
+      card.append(tag,title,desc,meta,link);booksEl.appendChild(card);
+    });
+    if(!filtered.length)statusEl.textContent='No matching books. Try another search.';
+  }
+  searchEl.addEventListener('input',render);subjectEl.addEventListener('change',render);
+})();
+</script>
+</body></html>

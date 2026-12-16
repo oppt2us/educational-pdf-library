@@ -1,0 +1,12 @@
+[
+  {
+    "id": "DEMO-001",
+    "title": "Add your first PDF here",
+    "subject": "Getting started",
+    "level": "All levels",
+    "language": "English / Nepali",
+    "description": "Replace this sample entry with a PDF that you are authorized to share.",
+    "pdfUrl": "https://example.com/your-public-file.pdf",
+    "cover": ""
+  }
+]

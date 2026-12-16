@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>PDF Reader</title>
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<header class="toolbar">
+  <a class="home" href="../" aria-label="Library home">‹ Library</a>
+  <div class="doc-title" id="docTitle">PDF Reader</div>
+  <button id="sidebarBtn" title="Show or hide page thumbnails">Pages</button>
+  <button id="outlineBtn" title="Show document outline">Contents</button>
+  <button id="searchBtn" title="Search in document">Find</button>
+  <button id="zoomOut" title="Zoom out">−</button>
+  <select id="zoom" aria-label="Zoom">
+    <option value="0.6">60%</option><option value="0.75">75%</option>
+    <option value="0.9">90%</option><option value="1" selected>100%</option>
+    <option value="1.25">125%</option><option value="1.5">150%</option>
+    <option value="2">200%</option><option value="page-width">Fit width</option>
+  </select>
+  <button id="zoomIn" title="Zoom in">+</button>
+  <button id="fullScreen" title="Full screen">Full screen</button>
+  <a id="download" class="tool-link" target="_blank" rel="noopener">PDF</a>
+</header>
+<div class="subbar">
+  <button id="prev">Previous</button>
+  <label>Page <input id="pageNumber" type="number" min="1" value="1"> / <span id="pageCount">–</span></label>
+  <button id="next">Next</button>
+  <span id="status" role="status">Enter a PDF URL using ?file=...</span>
+</div>
+<div class="searchbar" id="searchbar" hidden>
+  <input id="findText" type="search" placeholder="Search text in this PDF">
+  <button id="findPrev">Previous match</button><button id="findNext">Next match</button>
+  <span id="findStatus"></span>
+</div>
+<div class="layout">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-tabs"><button id="thumbTab" class="active">Thumbnails</button><button id="outlineTab">Contents</button></div>
+    <div id="thumbs" class="thumbs"></div>
+    <div id="outline" class="outline" hidden></div>
+  </aside>
+  <main id="viewer" class="viewer" tabindex="0">
+    <div id="message" class="message">Add a public PDF URL to the reader address.</div>
+    <div id="pages" class="pages"></div>
+  </main>
+</div>
+<script type="module" src="reader.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#e9edf1}
+button,select,input{font:inherit}button,.tool-link{border:1px solid #cbd5e1;background:#fff;color:#172033;border-radius:7px;padding:7px 10px;cursor:pointer;text-decoration:none}
+button:hover,.tool-link:hover{background:#eef5f1}.toolbar{height:auto;min-height:54px;background:#183c32;color:white;display:flex;align-items:center;gap:7px;padding:8px 10px;flex-wrap:wrap}
+.toolbar button,.toolbar select,.tool-link{font-size:13px}.home{color:#fff;text-decoration:none;font-weight:700;padding:6px}.doc-title{font-weight:650;flex:1;min-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subbar,.searchbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;background:#fff;border-bottom:1px solid #d5dde5;flex-wrap:wrap}
+#pageNumber{width:62px;padding:5px;border:1px solid #cbd5e1;border-radius:5px}.searchbar input{min-width:180px;padding:7px;border:1px solid #cbd5e1;border-radius:6px}
+.layout{height:calc(100% - 110px);display:flex;min-height:300px}.sidebar{width:220px;flex:none;background:#f8fafc;border-right:1px solid #cbd5e1;overflow:auto}
+.side-tabs{display:flex;position:sticky;top:0;background:#f8fafc;padding:7px;z-index:2}.side-tabs button{flex:1}.side-tabs .active{background:#dcebe3;border-color:#9ab9a6}
+.thumbs,.outline{padding:8px}.thumb{display:block;width:100%;margin:0 0 10px;padding:7px;border:1px solid #dbe2e8;background:white;border-radius:7px}
+.thumb canvas{display:block;max-width:100%;height:auto;margin:auto}.thumb span{display:block;margin-top:5px;color:#475569}.thumb.selected{border:2px solid #16734e}
+.outline a{display:block;padding:7px;color:#145b43;text-decoration:none;border-bottom:1px solid #e2e8f0}
+.viewer{flex:1;overflow:auto;padding:20px 10px;outline:none}.pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+.page-wrap{background:white;box-shadow:0 2px 12px #0002;position:relative;max-width:100%}.page-wrap canvas{display:block;max-width:100%;height:auto}
+.message{max-width:680px;margin:35px auto;padding:18px;background:#fff;border:1px solid #dbe2e8;border-radius:10px;color:#475569;text-align:center}
+.highlight{background:#ffeb78;outline:2px solid #e0a800}.hidden{display:none!important}
+@media(max-width:650px){.sidebar{width:115px}.toolbar{gap:5px;padding:6px}.toolbar button,.toolbar select,.tool-link{padding:6px;font-size:12px}.doc-title{order:10;flex-basis:100%;text-align:center}.viewer{padding:8px 3px}.subbar{gap:6px;font-size:12px}.side-tabs{padding:3px}.side-tabs button{padding:5px 2px;font-size:11px}}
