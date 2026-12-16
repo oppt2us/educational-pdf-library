@@ -1,63 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<meta name="theme-color" content="#10251f">
-<title>Educational PDF Reader</title>
-<link rel="stylesheet" href="reader.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c30">
+  <meta name="description" content="Responsive educational PDF reader">
+  <title>Educational PDF Reader</title>
+  <link rel="stylesheet" href="reader.css">
 </head>
 <body>
-<div id="controlsReveal" aria-hidden="true"></div>
-<header class="toolbar">
-  <a class="home" href="../" aria-label="Library home">‹ Library</a>
-  <div class="doc-title" id="docTitle">Educational PDF Reader</div>
-  <button id="sidebarBtn" title="Show or hide page thumbnails">Pages</button>
-  <button id="outlineBtn" title="Show document contents">Contents</button>
-  <button id="searchBtn" title="Search in document">Find</button>
-  <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
-  <select id="zoom" aria-label="Zoom">
-    <option value="0.65">65%</option>
-    <option value="0.8">80%</option>
-    <option value="1" selected>100%</option>
-    <option value="1.25">125%</option>
-    <option value="1.5">150%</option>
-    <option value="2">200%</option>
-    <option value="2.5">250%</option>
-    <option value="3">300%</option>
-    <option value="page-width">Fit width</option>
-  </select>
-  <button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
-  <button id="fullScreen" title="Full screen">Full screen</button>
-</header>
-<footer class="reader-footer" aria-label="PDF reading controls">
-  <div class="subbar">
-    <button id="prev">Previous page</button>
-    <label>Page <input id="pageNumber" type="number" min="1" value="1"> / <span id="pageCount">–</span></label>
-    <button id="next">Next page</button>
-    <span id="status" role="status">Loading reader…</span>
-  </div>
-  <div class="searchbar" id="searchbar" hidden>
-    <input id="findText" type="search" placeholder="Search text in this PDF">
-    <button id="findPrev">Previous match</button>
-    <button id="findNext">Next match</button>
-    <span id="findStatus"></span>
-  </div>
-</footer>
-<div class="layout">
-  <aside id="sidebar" class="sidebar">
-    <div class="side-tabs">
-      <button id="thumbTab" class="active">Pages</button>
-      <button id="outlineTab">Contents</button>
+  <header class="toolbar" id="toolbar">
+    <a class="home" href="../" aria-label="Back to library">‹ Library</a>
+    <div class="doc-title" id="docTitle">Educational PDF Reader</div>
+
+    <div class="toolbar-group primary-tools">
+      <button id="sidebarBtn" type="button" title="Page thumbnails" aria-label="Page thumbnails">Pages</button>
+      <button id="outlineBtn" type="button" title="Document contents">Contents</button>
+      <button id="searchBtn" type="button" title="Search this PDF">Find</button>
     </div>
-    <div id="thumbs" class="thumbs"></div>
-    <div id="outline" class="outline" hidden></div>
-  </aside>
-  <main id="viewer" class="viewer" tabindex="0" aria-label="Scrollable PDF pages">
-    <div id="message" class="message">Open this reader using a PDF link from the library.</div>
-    <div id="pages" class="pages"></div>
-  </main>
-</div>
-<script type="module" src="reader.js"></script>
+
+    <div class="toolbar-group zoom-tools">
+      <button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+      <select id="zoom" aria-label="Zoom level">
+        <option value="page-width">Fit width</option>
+        <option value="page-fit">Fit page</option>
+        <option value="0.65">65%</option>
+        <option value="0.8">80%</option>
+        <option value="1" selected>100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+        <option value="2.5">250%</option>
+        <option value="3">300%</option>
+      </select>
+      <button id="zoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="fullScreen" type="button" title="Toggle full screen">Full screen</button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <input id="findText" type="search" placeholder="Search text in this PDF" autocomplete="off">
+    <button id="findPrev" type="button">Previous match</button>
+    <button id="findNext" type="button">Next match</button>
+    <span id="findStatus" role="status"></span>
+    <button id="closeSearch" class="icon-button" type="button" aria-label="Close search">×</button>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="PDF navigation">
+      <div class="side-tabs">
+        <button id="thumbTab" class="active" type="button">Pages</button>
+        <button id="outlineTab" type="button">Contents</button>
+        <button id="closeSidebar" class="mobile-only" type="button" aria-label="Close sidebar">×</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <nav class="outline" id="outline" hidden aria-label="Document contents"></nav>
+    </aside>
+
+    <main class="viewer" id="viewer" tabindex="0" aria-label="Scrollable PDF pages">
+      <div class="message" id="message">Open this reader from a book in the library.</div>
+      <div class="pages" id="pages"></div>
+    </main>
+  </div>
+
+  <footer class="reader-footer" id="readerFooter" aria-label="Page navigation">
+    <div class="page-controls">
+      <button id="prev" type="button">Previous page</button>
+      <label class="page-indicator">Page
+        <input id="pageNumber" type="number" min="1" value="1" inputmode="numeric">
+        <span>/</span><span id="pageCount">–</span>
+      </label>
+      <button id="next" type="button">Next page</button>
+      <span id="status" role="status">Loading…</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="reader.js"></script>
 </body>
 </html>
