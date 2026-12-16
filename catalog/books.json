@@ -1,15 +1,24 @@
 [
   {
-    "id": "DEMO-001",
-    "title": "Add your first PDF here",
-    "subject": "Getting started",
-    "level": "All levels",
-    "language": "English / Nepali",
-    "description": "Replace this sample entry with a PDF that you are authorized to share.",
-    "pdfUrl": "https://example.com/your-public-file.pdf",
+    "id": "PPA421-001",
+    "title": "PPA Easy Diseases_Table",
+    "subject": "Plant Pathology, Agronomy",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Diseases, its etiology, epidemiology, disease cycle and management.",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/PPA%20easy%20tableS.pdf",
     "cover": ""
   },
-  
+ {
+    "id": "PPA421-002",
+    "title": "PPA421 - Exam Note",
+    "subject": "Plant Pathology",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Diseases of Agronomical crops and their management (PPA421).",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/PPA%20exam%20note-1.pdf",
+    "cover": ""
+  }, 
   {
     "id": "ENT421-001",
     "title": "ENT421 – Insect Pest Management Exam Notes",
