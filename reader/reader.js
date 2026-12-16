@@ -227,10 +227,23 @@ $('zoomOut').onclick=async()=>{
   $('zoom').value='';
   await rerenderAllPages();
 };
-$('fullScreen').onclick=()=>{
-  if(!document.fullscreenElement)$('viewer').requestFullscreen?.();
-  else document.exitFullscreen?.();
+$('fullScreen').onclick=async()=>{
+  try{
+    // Fullscreen the whole document, not only the PDF canvas, so the
+    // header, zoom controls and page navigation remain available.
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen?.();
+    }else{
+      await document.exitFullscreen?.();
+    }
+  }catch(err){
+    console.error('Fullscreen request failed:', err);
+    setStatus('Fullscreen is not supported by this browser');
+  }
 };
+document.addEventListener('fullscreenchange',()=>{
+  $('fullScreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
 $('searchBtn').onclick=()=>{
   $('searchbar').hidden=!$('searchbar').hidden;
   if(!$('searchbar').hidden)$('findText').focus();
