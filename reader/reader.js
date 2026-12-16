@@ -252,6 +252,60 @@ $('outlineTab').onclick=()=>{
   $('thumbTab').classList.remove('active');$('outlineTab').classList.add('active');
 };
 
+
+// Floating reader controls auto-hide while reading, then reappear on upward scroll,
+// pointer movement near the top edge, or a tap near the top of the screen.
+let controlsTimer = null;
+let lastScrollTop = 0;
+let controlsPinned = false;
+
+function showControls(pin=false){
+  document.body.classList.remove('controls-hidden');
+  if(pin) controlsPinned = true;
+  clearTimeout(controlsTimer);
+  if(!controlsPinned){
+    controlsTimer = setTimeout(()=>{
+      if(document.activeElement && ['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+      document.body.classList.add('controls-hidden');
+    }, 2800);
+  }
+}
+function hideControls(){
+  if(controlsPinned) return;
+  clearTimeout(controlsTimer);
+  document.body.classList.add('controls-hidden');
+}
+function releaseControls(){
+  controlsPinned = false;
+  showControls(false);
+}
+$('controlsReveal').addEventListener('pointerenter',()=>showControls());
+document.addEventListener('pointermove',e=>{ if(e.clientY < 18) showControls(); },{passive:true});
+document.addEventListener('touchstart',e=>{ if(e.touches[0]?.clientY < 75) showControls(); },{passive:true});
+$('viewer').addEventListener('scroll',()=>{
+  const now=$('viewer').scrollTop;
+  if(now < lastScrollTop-8) showControls();
+  else if(now > lastScrollTop+8) hideControls();
+  lastScrollTop=now;
+},{passive:true});
+document.querySelectorAll('.toolbar,.subbar,.searchbar').forEach(el=>{
+  el.addEventListener('pointerdown',()=>showControls(true));
+  el.addEventListener('focusin',()=>showControls(true));
+  el.addEventListener('focusout',()=>{
+    setTimeout(()=>{
+      if(!document.querySelector('.toolbar :focus,.subbar :focus,.searchbar :focus')) releaseControls();
+    },150);
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){releaseControls();return;}
+  if(['+','=','-','ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key)) showControls();
+});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.toolbar,.subbar,.searchbar') && e.clientY>150) releaseControls();
+},{passive:true});
+showControls();
+
 if(!pdfUrl){
   showMessage('No PDF supplied. Open this reader using a book link from the library.');
 }else{
