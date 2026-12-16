@@ -56,3 +56,11 @@ body.controls-hidden #controlsReveal{display:block}
  .side-tabs button{padding:6px 2px;font-size:11px}
  .pages{gap:12px}
 }
+
+/* In fullscreen, keep room for the floating header and page navigation. */
+html:fullscreen .viewer{padding:145px 14px 50px!important}
+html:fullscreen body.controls-hidden .viewer{padding-top:14px!important}
+@media(max-width:650px){
+  html:fullscreen .viewer{padding:126px 4px 35px!important}
+  html:fullscreen body.controls-hidden .viewer{padding-top:10px!important}
+}
