@@ -293,20 +293,20 @@ function releaseControls(){
   showControls(false);
 }
 $('controlsReveal').addEventListener('pointerenter',()=>showControls());
-document.addEventListener('pointermove',e=>{ if(e.clientY < 18) showControls(); },{passive:true});
-document.addEventListener('touchstart',e=>{ if(e.touches[0]?.clientY < 75) showControls(); },{passive:true});
+document.addEventListener('pointermove',e=>{ if(e.clientY < 18 || e.clientY > window.innerHeight-24) showControls(); },{passive:true});
+document.addEventListener('touchstart',e=>{ if(e.touches[0]?.clientY < 75 || e.touches[0]?.clientY > window.innerHeight-85) showControls(); },{passive:true});
 $('viewer').addEventListener('scroll',()=>{
   const now=$('viewer').scrollTop;
   if(now < lastScrollTop-8) showControls();
   else if(now > lastScrollTop+8) hideControls();
   lastScrollTop=now;
 },{passive:true});
-document.querySelectorAll('.toolbar,.subbar,.searchbar').forEach(el=>{
+document.querySelectorAll('.toolbar,.reader-footer').forEach(el=>{
   el.addEventListener('pointerdown',()=>showControls(true));
   el.addEventListener('focusin',()=>showControls(true));
   el.addEventListener('focusout',()=>{
     setTimeout(()=>{
-      if(!document.querySelector('.toolbar :focus,.subbar :focus,.searchbar :focus')) releaseControls();
+      if(!document.querySelector('.toolbar :focus,.reader-footer :focus')) releaseControls();
     },150);
   });
 });
@@ -315,7 +315,7 @@ document.addEventListener('keydown',e=>{
   if(['+','=','-','ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key)) showControls();
 });
 document.addEventListener('pointerdown',e=>{
-  if(!e.target.closest('.toolbar,.subbar,.searchbar') && e.clientY>150) releaseControls();
+  if(!e.target.closest('.toolbar,.reader-footer') && e.clientY>150) releaseControls();
 },{passive:true});
 showControls();
 
