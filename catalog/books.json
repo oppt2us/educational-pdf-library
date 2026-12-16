@@ -8,5 +8,17 @@
     "description": "Replace this sample entry with a PDF that you are authorized to share.",
     "pdfUrl": "https://example.com/your-public-file.pdf",
     "cover": ""
+  },
+  
+  {
+    "id": "ENT421-001",
+    "title": "ENT421 – Insect Pest Management Exam Notes",
+    "subject": "Agriculture Entomology",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Insect Pest Management (ENT421).",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/ENT421%20exam%20note-Insect%20Pest%20Management_1.pdf",
+    "cover": ""
   }
 ]
+
