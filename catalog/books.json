@@ -28,6 +28,16 @@
     "description": "Study notes and examination preparation materials for Insect Pest Management (ENT421).",
     "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/ENT421%20exam%20note-Insect%20Pest%20Management_1.pdf",
     "cover": ""
+  },
+  {
+    "id": "AEX421-001",
+       "title": "AEX421 – Agricultural Extension Exam Notes",
+    "subject": "Agriculture Extension",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Extension Education.",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/Exam%20QA%20AEX.pdf",
+    "cover": ""
   }
 ]
 
