@@ -38,6 +38,16 @@
     "description": "Study notes and examination preparation materials for Extension Education.",
     "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/Exam%20QA%20AEX.pdf",
     "cover": ""
+  },
+{
+    "id": "AEC421-001",
+       "title": "AEC421 – Agribusiness Exam Notes",
+    "subject": "Agribusiness",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Agribusiness.",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/Exam%20QA%20AEC.pdf",
+    "cover": ""
   }
 ]
 
