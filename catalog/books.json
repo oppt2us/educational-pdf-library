@@ -48,6 +48,13 @@
     "description": "Study notes and examination preparation materials for Agribusiness.",
     "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/Exam%20QA%20AEC.pdf",
     "cover": ""
-  }
+  }, 
+  {"id": "SSC411-001",
+       "title": "SSC411 – Soil Physics Exam Notes",
+    "subject": "Soil Physics",
+    "level": "BSc Agriculture",
+    "language": "English",
+    "description": "Study notes and examination preparation materials for Soil physics.",
+    "pdfUrl": "https://oppt2us.github.io/educational-pdf-library/pdfs/SOIL%20PHYSICS%20EXAM%20NOTE.PDF
 ]
 
